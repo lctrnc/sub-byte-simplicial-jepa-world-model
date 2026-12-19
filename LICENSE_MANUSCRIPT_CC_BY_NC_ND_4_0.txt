@@ -1,0 +1,32 @@
+================================================================================
+MANUSCRIPT & FIGURES LICENSE
+Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+(CC BY-NC-ND 4.0)
+================================================================================
+
+Full Legal Code: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+Human-Readable Summary: https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+Scope:
+This license applies strictly to the scholarly manuscript text
+(SubByte_Simplicial_JEPA_v1_0.pdf, SubByte_Simplicial_JEPA_v1_0.tex),
+tables, and vector figures (figures/*.pdf and embedded TikZ diagrams).
+
+It does NOT license the accompanying software source code, kernels, notebooks,
+or binary weights, which are governed independently by the PolyForm
+Noncommercial License 1.0.0 (see LICENSE.txt).
+
+Under CC BY-NC-ND 4.0, you are free to:
+  - Share: copy and redistribute the material in any medium or format.
+
+Under the following terms:
+  - Attribution (BY): You must give appropriate credit to Andres Sebastian
+    Pirolo (ORCID: 0009-0004-3899-1222), provide a link to the license and
+    Concept DOI (https://doi.org/10.5281/zenodo.25432472), and indicate if
+    changes were made (none permitted for distribution).
+  - NonCommercial (NC): You may not use the material for commercial purposes.
+  - NoDerivatives (ND): If you remix, transform, or build upon the material,
+    you may not distribute the modified material.
+
+Release Date: December 19, 2026
+Author: Andres Sebastian Pirolo (andrespirolo@gmail.com / lctrnc1@gmail.com)
