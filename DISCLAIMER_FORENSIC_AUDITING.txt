@@ -1,0 +1,89 @@
+================================================================================
+SUB-BYTE SIMPLICIAL WORLD MODELS (BSH v5.1 x NNS v3.0 x EXACT 2-BIT GEMV)
+TECHNICAL VERIFICATION & BLACK-BOX FORENSIC AUDITING PROTOCOL
+================================================================================
+
+Author:               Andres Sebastian Pirolo
+ORCID:                0009-0004-3899-1222
+Primary Contact:      andrespirolo@gmail.com
+Commercial Licensing: lctrnc1@gmail.com
+Concept DOI:          https://doi.org/10.5281/zenodo.25432472
+
+Software License:     PolyForm Noncommercial License 1.0.0
+Manuscript License:   Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
+                      (CC BY-NC-ND 4.0)
+Release:              Version 1.0 — December 19, 2026
+
+================================================================================
+1. PURPOSE AND TECHNICAL SCOPE
+================================================================================
+
+This technical note documents the reproducible, empirically verifiable
+behavioral and structural signatures of the Sub-Byte Simplicial JEPA World
+Model (BSH v5.1 + NNS v3.0 + Exact Affine 2-Bit Bit-Serial GEMV, 34.50 KB).
+These signatures serve two purposes: (i) independent scientific verification of
+bit-exact parity across hardware backends (PyTorch, x86 C++17, ARM NEON), and
+(ii) objective technical auditing to identify unauthorized commercial
+integration of the disclosed software architecture without requiring direct
+source-code access.
+
+================================================================================
+2. EMPIRICAL VERIFICATION SIGNATURES
+================================================================================
+
+2.1 SIGNATURE 1: ISO-ENTROPIC STATE-3 PLATEAU UNDER PROGRESSIVE RGB NOISE
+--------------------------------------------------------------------------------
+In standard continuous Float32 JEPA predictors or binary LSH baselines, linear
+decodability and closed-loop planning error degrade monotonically with additive
+visual sensor noise. In Macro-BSH v5.1 (M=128 FPS landmarks, T=126 triangles,
+p3* = 0.45 quantile calibration):
+  - Clean State-3 barycentric occupancy sits near 43.9% - 46.7% with Shannon
+    entropy H = 1.878 - 1.938 bits (versus >89% collapse in uncalibrated BSH);
+  - Across a progressive +/-10 to +/-50 RGB distractor sweep, State-3 occupancy
+    rises cleanly into a flat saturation plateau of 52.3% - 52.7%, while
+    closed-loop CEM error under live +/-25 RGB noise remains statistically
+    invariant (85.0 px clean -> 79.9 px noisy, zero data augmentation).
+
+2.2 SIGNATURE 2: TRI-LEVEL DISCRETE D_TOPO METRIC STEP STRUCTURE (0 / 1 / 2)
+--------------------------------------------------------------------------------
+Unlike continuous L2/cosine energies or binary Hamming metrics (step cost 0/1),
+BSH's SWAR/NEON topological distance D_topo enforces the exact tri-level
+per-simplex cost matrix:
+  - d(s, s) = 0  (identical state)
+  - d(v, 3) = d(3, v) = 1  (vertex <-> barycentric uncertainty buffer)
+  - d(v_i, v_j) = 2  (distinct vertices i != j in {0, 1, 2})
+Evaluating pairwise rollout costs under controlled single-simplex perturbations
+exposes exact integer quantization in {0, 1, ..., 2T} with 2:1 asymmetry
+between vertex-vertex flips and vertex-barycenter transitions.
+
+2.3 SIGNATURE 3: FULL-RANK 64/64 NNS v3.0 MOLS-AG(2,GF(4)) & MASK30 BOUNDARY
+--------------------------------------------------------------------------------
+In the 1-bit mixing layer (2.50 KB for R=16 rows x B=10 input blocks):
+  - Each 128-bit weight word masks the upper 2 bits of lane 3 (MASK30 =
+    0x3FFFFFFF, 126 active bits) and expands into 64 algebraically independent
+    channels via 4 Walsh masks x (10 MOLS over AG(2,GF(4)) + 6 marginals);
+  - Input actions (a_x, a_y) and their diagonal transforms use 63-level
+    thermometer encoding across 2 blocks, producing exact piecewise-constant
+    step responses at 1/63 resolution.
+
+2.4 SIGNATURE 4: EXACT AFFINE 2-BIT BIT-SERIAL BILINEAR IDENTITY & L1D PROFILE
+--------------------------------------------------------------------------------
+The 2-bit readout head (32.00 KB for M=128 outputs x K=1024 hidden channels)
+evaluates the exact signed inner product without unpacking:
+  <w_r, a> = s_{w,r} * s_a * (2 * (4*c_11 + 2*c_mid + c_00) - 3 * S_q)
+with row-symmetric weights {-3, -1, +1, +3} * s_{w,r} and dynamically quantized
+unsigned 2-bit ReLU activations q in {0, 1, 2, 3}. Because total predictor
+weights equal 34.50 KB (L1D cache resident), native ARM NEON execution exhibits
+a branchless, data-independent latency profile (~4.1 - 6.3 us/step sustained on
+octa-core ARMv8/v9, 0.00e+00 scalar-vs-NEON discrepancy).
+
+================================================================================
+3. LICENSING AND CONTACT
+================================================================================
+
+Noncommercial academic evaluation, replication, and peer review are welcomed
+under the PolyForm Noncommercial License 1.0.0 (software) and CC BY-NC-ND 4.0
+(manuscript). Commercial deployment requires a written license from the author.
+
+Contact: andrespirolo@gmail.com | lctrnc1@gmail.com
+Concept DOI: https://doi.org/10.5281/zenodo.25432472
